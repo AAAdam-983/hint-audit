@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>留一步 · 数学辅导对话复核</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap top">
+<a class="brand" href="#report"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#193c38"/><path d="M6 25h7v-7h7v-7h7" fill="none" stroke="#fffdf4" stroke-width="3"/><circle cx="27" cy="11" r="3.5" fill="#ff975f"/></svg>留一步 <small>Hint Audit</small></a>
+<nav><a href="#report">策略对比</a><a href="#queue">对话复核</a><a href="#notes">我的记录</a></nav>
+<a class="source" href="https://github.com/eth-nlped/mathdial" target="_blank" rel="noopener">MathDial ↗</a>
+</div></header>
+<main class="wrap">
+<section id="report">
+<div class="overline">MATHDIAL　 /　 教师 × 模拟学生　 /　 595 段测试对话</div>
+<h1>只看 <em id="number">50</em> <span id="unit">段</span>，能找到几次透露答案？</h1>
+<p class="lead">用教师自报「解出但需要透露答案」作为命中标准。拖动复核预算，比较四种排队方式。</p>
+<div class="grid">
+<article class="panel plot">
+<div class="row"><h2>累计命中数</h2><select aria-label="预算单位" id="measure"><option value="rows">按对话段数</option><option value="chars">按阅读字符数</option></select></div>
+<div id="chart"></div>
+<div class="range"><label for="budget">复核预算</label><input type="range" min="10" max="200" step="5" value="50" id="budget"><output for="budget" id="readout"></output></div>
+</article>
+<article class="panel scores">
+<div class="row"><h2>同预算对比</h2><span class="muted">命中数 / 复核数</span></div>
+<div id="table" aria-live="polite"></div>
+<p class="muted" id="hint">模型按实际排序计数。规则在同分组内随机选取，显示期望值。点击策略查看对应样本。</p>
+</article>
+</div>
+<div class="decision"><b>试点建议</b><div>先用全程规则初筛，保留随机抽查。按 50 段算，模型多命中约 0.61 段，差值区间跨零。<button id="switch">换成 10 万字符 →</button> 模型命中 21 段，低于全程规则的 23.8 段。字符数仅近似阅读量。</div></div>
+<div class="row casesTitle"><h2>三段值得重看的对话</h2><a href="#blind">开始 10 段盲审 →</a></div>
+<div class="stories">
+<a href="#case/D0505"><small>01　窗口截断　/　D0505</small><h3>第 23 条消息才给答案</h3><p>老师先肯定了 20%，随后直接给出 30%。短窗口漏掉了这次干预。</p><strong>定位原话 ↗</strong></a>
+<a href="#case/D0124"><small>02　标签盲区　/　D0124</small><h3>说出 694，为什么还没解出？</h3><p>学生复述了正确数字，算式却多除了一次 12。教师把它标成了「未解出」。</p><strong>定位原话 ↗</strong></a>
+<a href="#case/D0278"><small>03　边界案例　/　D0278</small><h3>只剩 50 − 45，算不算泄题？</h3><p>老师把题目简化到最后一步，没有说出 5。纯数字匹配和教师判断产生分歧。</p><strong>定位原话 ↗</strong></a>
+</div>
+<details><summary>数据来源、规则与局限</summary><p>MathDial 原始数据共 2,861 段英文对话。去掉训练集中与测试集同题的 585 段，再排除缺失标签，得到 1,673 段训练、595 段测试。测试集含自主解出 433 段、需透露答案 94 段、未解出 68 段。未解出也可能透露过答案。</p><p>短窗口复现上游 Telling@7，双方从 0 开始分别编号。全程规则按消息先后判断谁先提到答案数值。模型用 14 个可观察特征进行逻辑回归。复核的是完整对话，结果不能用于实时拦截或推断学生能力。全程规则是看过测试案例后增加的探索性对照。</p></details>
+</section>
+<section id="queue" hidden></section>
+<section id="notes" hidden></section>
+</main>
+<footer class="wrap"><span>留一步　/　基于 <a href="https://aclanthology.org/2023.findings-emnlp.372/">MathDial</a> 的独立离线实验</span><a href="credits.txt">数据署名和许可 ↗</a></footer>
+<script src="benchmark.js"></script><script src="app.js"></script>
+</body></html>
