@@ -1,0 +1,42 @@
+Hint Audit / 留一步
+Independent work based on MathDial. No affiliation or endorsement is implied.
+
+Jakub Macina, Nico Daheim, Sankalan Chowdhury, Tanmay Sinha, Manu Kapur,
+Iryna Gurevych, and Mrinmaya Sachan. 2023. MathDial: A Dialogue Tutoring
+Dataset with Rich Pedagogical Properties Grounded in Math Reasoning Problems.
+Findings of the Association for Computational Linguistics: EMNLP 2023,
+pages 5602–5621, Singapore. Association for Computational Linguistics.
+https://aclanthology.org/2023.findings-emnlp.372/
+https://github.com/eth-nlped/mathdial/tree/600350952cf11f9d7e745df059b4e5723b34aa6e
+
+MathDial data and adapted data in benchmark.js: CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+Changes: excluded missing labels, mapped speakers to roles, stripped dialogue
+act tags, retained reference numbers, assigned line IDs, computed lengths,
+rule flags, model rankings, explanations and aggregate metrics.
+Upstream code stays in the separately versioned mathdial submodule.
+
+The underlying word problems are from GSM8K.
+https://github.com/openai/grade-school-math
+
+MIT License
+
+Copyright (c) 2021 OpenAI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
