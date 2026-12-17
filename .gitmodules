@@ -1,0 +1,4 @@
+[submodule "mathdial"]
+	path = mathdial
+	url = https://github.com/eth-nlped/mathdial.git
+	ignore = untracked

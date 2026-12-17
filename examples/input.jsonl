@@ -1,0 +1,2 @@
+{"qid":"demo-1","question":"Ten books are shared equally between two boxes. How many per box?","ground_truth":"5","conversation":"Teacher: How many equal groups are there?|EOM|Student: Two. Is it eight?|EOM|Teacher: Each box holds 5 books.|EOM|Student: Five."}
+{"qid":"demo-2","question":"有 50 张海报，其中 20 张小号、25 张中号。其余大号有几张？","ground_truth":"5","conversation":"Teacher: 先算小号和中号一共有几张。|EOM|Student: 45 张。|EOM|Teacher: 哪两个数相减能得到剩余的张数？|EOM|Student: 50 减 45，是 5 张。"}
